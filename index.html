@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>eSports Arena — India’s Biggest Skill-Based Gaming Arena</title>
+  <meta name="description" content="Compete. Win. Earn real cash rewards. Join the next-gen eSports platform for India — skill-based tournaments, global reach, and transparency." />
+
+  <!-- SEO / Social -->
+  <meta property="og:title" content="eSports Arena — India’s Biggest Skill-Based Gaming Arena" />
+  <meta property="og:description" content="Compete. Win. Earn real cash rewards. Transparent brackets and fair matchmaking." />
+  <meta property="og:image" content="https://yourdomain.com/assets/og-hero.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"eSports Arena","url":"https://yourdomain.com","logo":"https://yourdomain.com/assets/logo.png"}
+  </script>
+
+  <!-- Tailwind CDN -->
+  <script defer src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root{
+      --bg1:#0F172A;
+      --bg2:#1E1B4B;
+      --accent:#8B5CF6;
+      --accent2:#EC4899;
+      --glow: 0 0 20px rgba(139,92,246,.6), 0 0 40px rgba(236,72,153,.3);
+      --glass: rgba(255,255,255,0.06);
+      --text: #FFFFFF;
+      --muted: rgba(199,210,254,.9);
+    }
+    html,body{height:100%;margin:0}
+    body{
+      background:
+        radial-gradient(1200px 800px at 80% -10%, rgba(139,92,246,.12), transparent 60%),
+        radial-gradient(1000px 600px at 10% 10%, rgba(236,72,153,.08), transparent 60%),
+        linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      font-family:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* Layout helpers */
+    .max-w-site{max-width:1280px;margin-left:auto;margin-right:auto;padding-left:1rem;padding-right:1rem}
+    .neon-border{position:relative;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08)}
+    .neon-border:after{content:"";position:absolute;inset:-1px;border-radius:16px;background:linear-gradient(135deg,rgba(139,92,246,.45),rgba(236,72,153,.35));filter:blur(18px);opacity:.36;z-index:-1}
+    .glass{background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-radius:12px}
+    .btn-gradient{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--glow);color:#fff}
+    .btn-outline{border:1px solid rgba(139,92,246,.5);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));color:var(--text)}
+    .title{font-family:'Montserrat',system-ui,sans-serif;letter-spacing:-0.02em}
+    .subtitle{color:var(--muted)}
+    .feature-card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:16px;padding:1.25rem}
+    .feature-card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(139,92,246,.18),0 0 60px rgba(236,72,153,.08);border-color:rgba(139,92,246,.36)}
+    .tag{background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(236,72,153,.12));border:1px solid rgba(139,92,246,.36);color:#E9D5FF;padding:0.25rem 0.6rem;border-radius:9999px;font-size:12px}
+    .shadow-neon{box-shadow:0 10px 30px rgba(139,92,246,.18),0 0 60px rgba(236,72,153,.08)}
+    .grid-auto{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem}
+    @media (max-width:1024px){.grid-auto{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @media (max-width:640px){.grid-auto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    /* Small UI */
+    .rounded-2xl{border-radius:16px}
+    .rounded-xl{border-radius:12px}
+    .rounded-lg{border-radius:8px}
+    .btn-focus:focus-visible{outline:3px solid rgba(139,92,246,.85);outline-offset:3px;border-radius:10px}
+    a{color:inherit;text-decoration:none}
+
+    /* Subtle text glow for big headings */
+    .glow-text{text-shadow:0 2px 26px rgba(139,92,246,.28)}
+
+    /* Canvas hero handling */
+    .hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    
+    /* Dashboard Specific Styles */
+    .sidebar{width:260px;background:linear-gradient(180deg,rgba(30,27,75,0.85),rgba(15,23,42,0.95));backdrop-filter:blur(16px);border-right:1px solid rgba(255,255,255,0.08);position:fixed;height:100vh;padding:1.75rem 1.25rem;z-index:100}
+    .main-content{margin-left:260px;padding:2rem;min-height:100vh;flex:1}
+    .nav-item{display:block;padding:0.75rem 1rem;margin-bottom:0.5rem;border-radius:10px;transition:all .28s ease;color:rgba(255,255,255,0.65);font-size:0.9rem;text-decoration:none; border: 1px solid transparent;}
+    .nav-item:hover{background:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(236,72,153,0.08));color:#fff;border-color: rgba(139,92,246,0.25)}
+    .nav-item.active{background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(236,72,153,0.1));color:#fff;border-color: rgba(139,92,246,0.4);font-weight:600}
+    .stat-card{transition:transform .28s ease,box-shadow .28s ease;border:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));border-radius:16px;padding:1.5rem}
+    .stat-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(139,92,246,.18),0 0 60px rgba(236,72,153,.08);border-color:rgba(139,92,246,.36)}
+    .table{width:100%;border-collapse:collapse}
+    .table th{text-align:left;padding:1rem 0.75rem;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.08);font-weight:600;font-size:0.875rem;color:rgba(199,210,254,.85)}
+    .table td{padding:1rem 0.75rem;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.9rem}
+    .table tr:hover{background:rgba(139,92,246,0.06)}
+    .match-card{padding:1.25rem;display:grid;grid-template-columns:2fr 1fr 1fr;gap:1.5rem;align-items:center}
+    .badge{display:inline-block;padding:0.35rem 0.75rem;border-radius:9999px;font-size:0.75rem;font-weight:700}
+    .badge-win{background:rgba(16,185,129,0.15);color:#10B981;border:1px solid rgba(16,185,129,0.35)}
+    .badge-loss{background:rgba(239,68,68,0.15);color:#EF4444;border:1px solid rgba(239,68,68,0.35)}
+    @media(max-width:768px){
+      .sidebar{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid rgba(255,255,255,0.08)}
+      .main-content{margin-left:0 !important}
+      .stat-grid{grid-template-columns:repeat(2,1fr) !important}
+      .match-card{grid-template-columns:1fr;gap:0.75rem}
+    }
+
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      .feature-card,.btn-gradient,.btn-outline, .stat-card, .nav-item {transition:none !important}
+      .hero-canvas{display:none !important}
+      .floating, .pulse {animation:none !important}
+    }
+
+    /* Focus visible for keyboard users */
+    :focus-visible{outline:3px solid rgba(139,92,246,.9);outline-offset:3px;border-radius:6px}
+
+    /* Tiny accessibility contrast bump for small muted text */
+    .text-muted-strong{color:rgba(255,255,255,.65)}
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+  }
+}
+</script>
+</head>
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root"></div>
+</body>
+</html>
